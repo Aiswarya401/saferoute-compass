@@ -1,0 +1,57 @@
+-- SafeRoute MySQL schema (MySQL 8+)
+CREATE DATABASE IF NOT EXISTS saferoute CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE saferoute;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(190) NOT NULL UNIQUE,
+  phone VARCHAR(25),
+  password_hash VARCHAR(100) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS emergency_contacts (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  name VARCHAR(100) NOT NULL,
+  phone VARCHAR(25) NOT NULL,
+  relation VARCHAR(50),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS trips (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  origin VARCHAR(255) NOT NULL,
+  destination VARCHAR(255) NOT NULL,
+  route_name VARCHAR(100) NOT NULL,
+  distance_km DECIMAL(6,1) NOT NULL,
+  minutes INT NOT NULL,
+  safety_score TINYINT UNSIGNED NOT NULL,
+  risk VARCHAR(20) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS sos_events (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  lat DECIMAL(9,6) NOT NULL,
+  lng DECIMAL(9,6) NOT NULL,
+  location_label VARCHAR(255),
+  status VARCHAR(20) NOT NULL DEFAULT 'simulated',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS places (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(150) NOT NULL,
+  type ENUM('hotel','lodge','cafe','restaurant','police','hospital','pharmacy') NOT NULL,
+  distance_km DECIMAL(5,1) NOT NULL,
+  open_24h BOOLEAN NOT NULL DEFAULT FALSE,
+  phone VARCHAR(25),
+  is_simulated BOOLEAN NOT NULL DEFAULT TRUE
+);
