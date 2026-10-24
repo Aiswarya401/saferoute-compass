@@ -4,7 +4,7 @@ const routeColor = (score: number) => (score >= 70 ? "var(--safe)" : score >= 50
 
 /** Purely illustrative SVG map — not real geography. */
 export function SimMap({ routes = [], selected, scores = {}, places = [], height = 280 }: {
-  routes?: SimRoute[]; selected?: string; scores?: Record<string, number>; places?: Place[]; height?: number;
+  routes?: SimRoute[]; selected?: string | undefined; scores?: Record<string, number>; places?: Place[]; height?: number;
 }) {
   return (
     <div className="relative overflow-hidden rounded-2xl border bg-map shadow-soft" style={{ height }}>

@@ -74,11 +74,11 @@ export function simulateRoutes(origin: string, destination: string, night: boole
   const r = (lo: number, hi: number) => Math.round(lo + rnd() * (hi - lo));
   const nightPenalty = night ? 15 : 0;
   const defs = [
-    { id: "A", name: "Main Road Route", d: 1.15, t: 1.1, prof: [80, 85, 80, 80, 0, 80] },
-    { id: "B", name: "Fastest Route", d: 1.0, t: 0.85, prof: [55, 55, 50, 55, 0, 55] },
-    { id: "C", name: "Shortcut via Lanes", d: 0.85, t: 0.95, prof: [35, 30, 35, 35, 0, 35] },
+    { id: "A", name: "Main Road Route", d: 1.15, t: 1.1, prof: [80, 85, 80, 80, 0, 80] as const, y: 30 },
+    { id: "B", name: "Fastest Route", d: 1.0, t: 0.85, prof: [55, 55, 50, 55, 0, 55] as const, y: 50 },
+    { id: "C", name: "Shortcut via Lanes", d: 0.85, t: 0.95, prof: [35, 30, 35, 35, 0, 35] as const, y: 70 },
   ];
-  return defs.map((def, i) => {
+  return defs.map((def) => {
     const distanceKm = +(base * def.d).toFixed(1);
     const minutes = Math.round(distanceKm * 12 * def.t);
     const [l, w, iso, p, , fac] = def.prof;
@@ -90,7 +90,7 @@ export function simulateRoutes(origin: string, destination: string, night: boole
       travelTime: clamp(100 - minutes),
       facilities: clamp(r(fac - 10, fac + 10)),
     };
-    const y = [30, 50, 70][i];
+    const y = def.y;
     const path: [number, number][] = [
       [10, 85],
       [25 + r(-5, 5), y + 10],
@@ -98,7 +98,7 @@ export function simulateRoutes(origin: string, destination: string, night: boole
       [75 + r(-5, 5), y - 15],
       [90, 15],
     ];
-    return { ...def, distanceKm, minutes, factors, path };
+    return { id: def.id, name: def.name, distanceKm, minutes, factors, path };
   });
 }
 
