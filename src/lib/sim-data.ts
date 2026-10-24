@@ -5,7 +5,7 @@ export type FactorKey = "lighting" | "roadWidth" | "isolation" | "pedestrians" |
 export const FACTOR_LABELS: Record<FactorKey, string> = {
   lighting: "Street lighting",
   roadWidth: "Road width",
-  isolation: "Isolation (lower is better)",
+  isolation: "Low isolation",
   pedestrians: "Pedestrian activity",
   travelTime: "Travel time",
   facilities: "Nearby facilities",
@@ -87,7 +87,7 @@ export function simulateRoutes(origin: string, destination: string, night: boole
       roadWidth: clamp(r(w - 10, w + 10)),
       isolation: clamp(r(iso - 10, iso + 10) - nightPenalty / 2),
       pedestrians: clamp(r(p - 10, p + 10) - nightPenalty),
-      travelTime: clamp(100 - minutes),
+      travelTime: clamp(120 - minutes),
       facilities: clamp(r(fac - 10, fac + 10)),
     };
     const y = def.y;
