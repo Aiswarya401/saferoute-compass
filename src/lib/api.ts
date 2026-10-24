@@ -1,11 +1,11 @@
 // Data layer. If VITE_API_URL is set, talks to the Express + MySQL backend in /backend.
 // Otherwise uses browser localStorage so the prototype works stand-alone (demo mode).
 
-export const API_URL = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, "");
+export const API_URL = (import.meta.env["VITE_API_URL"] as string | undefined)?.replace(/\/$/, "");
 export const DEMO_MODE = !API_URL;
 
-export interface User { id: number; name: string; email: string; phone?: string }
-export interface Contact { id: number; name: string; phone: string; relation?: string }
+export interface User { id: number; name: string; email: string; phone?: string | undefined }
+export interface Contact { id: number; name: string; phone: string; relation?: string | undefined }
 export interface Trip { id: number; origin: string; destination: string; route_name: string; distance_km: number; minutes: number; safety_score: number; risk: string; created_at: string }
 export interface SosEvent { id: number; lat: number; lng: number; location_label: string; status: string; created_at: string }
 

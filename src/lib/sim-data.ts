@@ -54,7 +54,7 @@ export function explainFactor(k: FactorKey, v: number): string {
     travelTime: { good: "Short exposure time.", fair: "Average duration.", poor: "Long time on the road." },
     facilities: { good: "Police, hospitals or shops nearby.", fair: "Some facilities on route.", poor: "Few places to seek help." },
   };
-  return text[k][level];
+  return text[k][level] ?? "";
 }
 
 function seeded(str: string) {
